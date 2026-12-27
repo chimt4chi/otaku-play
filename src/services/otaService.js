@@ -132,7 +132,13 @@ export async function checkForAppUpdate(force = false) {
       if (res.status === 404) {
         return { hasUpdate: false, message: 'No updates found' };
       }
-      throw new Error(`Update check failed (HTTP ${res.status})`);
+      const error = new Error(`Update check failed (HTTP ${res.status})`);
+      // GitHub allows 60 checks an hour per internet connection, shared by everyone on it
+      if (res.status === 403 || res.status === 429) {
+        const reset = Number(res.headers.get('x-ratelimit-reset')) * 1000;
+        error.retryInMinutes = reset > now ? Math.ceil((reset - now) / 60000) : 60;
+      }
+      throw error;
     }
 
     const release = await res.json();
@@ -178,6 +184,7 @@ export async function checkForAppUpdate(force = false) {
     return {
       hasUpdate: false,
       error: error.message || 'Network error while checking updates',
+      retryInMinutes: error.retryInMinutes,
     };
   }
 }

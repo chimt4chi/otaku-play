@@ -208,6 +208,11 @@ export default function App() {
       if (result?.hasUpdate) {
         setUpdateInfo(result);
         setIsUpdateModalOpen(true);
+      } else if (result?.retryInMinutes) {
+        const minutes = result.retryInMinutes;
+        alert(`Too many update checks from your internet connection. Please try again in ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}.`);
+      } else if (result?.error) {
+        alert('Could not check updates. Please check your internet connection.');
       } else {
         alert(`You're already using the latest version of OtakuPlay (v${result?.currentVersion || CURRENT_APP_VERSION})!`);
       }
