@@ -197,6 +197,15 @@
   padding-bottom: 6px;
 }
 
+.tv-disclaimer {
+  margin: 12px 24px 0;
+  padding: 10px 12px;
+  max-width: 760px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
 .tv-row-title {
   margin: 0;
   padding: 8px 24px 0;

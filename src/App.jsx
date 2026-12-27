@@ -28,6 +28,7 @@ import OfflineBanner from './components/OfflineBanner';
 import TvSideNav from './tv/TvSideNav';
 import TvHomeView from './tv/TvHomeView';
 import { isTv } from './services/tv';
+import { DISCLAIMER } from './services/disclaimer';
 
 // Everything except the home screen is split out of the initial bundle
 const GenresView = lazy(() => import('./views/GenresView'));
@@ -614,6 +615,9 @@ export default function App() {
             </div>
           </div>
         </div>
+        <p className="footer-disclaimer">
+          <strong>Disclaimer:</strong> {DISCLAIMER}
+        </p>
       </footer>
     </div>
   );

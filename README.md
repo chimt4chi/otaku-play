@@ -1,3 +1,15 @@
+# OtakuPlay
+
+Anime streaming app for the web, Android and Android TV.
+
+## Disclaimer
+
+OtakuPlay is made for educational purposes only.
+
+- Anime, videos, images and names belong to their original owners. OtakuPlay claims no rights to any of them.
+- OtakuPlay is not run, sponsored or approved by those owners or by the services it uses. Videos play from third-party services.
+- You use OtakuPlay at your own risk. You are responsible for following the law where you live and the terms of those services. As far as the law allows, the developer is not responsible for how others use OtakuPlay, or for any loss or damage that comes from using it.
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.

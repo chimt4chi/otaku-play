@@ -8,6 +8,7 @@ import {
   getAnimeDetails,
   resolveEpisodeCount
 } from '../services/api';
+import { DISCLAIMER } from '../services/disclaimer';
 
 const GENRE_ROWS = ['Action', 'Fantasy', 'Romance', 'Comedy', 'Sci-Fi'];
 
@@ -144,6 +145,16 @@ export default function TvHomeView({ continueWatchingList = [], onResumeWatching
             </div>
           </section>
         ))}
+
+        {/* Focusable, so that the remote can scroll down to it */}
+        <p
+          className="tv-disclaimer"
+          tabIndex={0}
+          data-tv-managed-scroll
+          onFocus={(e) => scrollerRef.current?.scrollTo({ top: e.currentTarget.offsetTop, behavior: 'smooth' })}
+        >
+          <strong>Disclaimer:</strong> {DISCLAIMER}
+        </p>
       </div>
     </div>
   );

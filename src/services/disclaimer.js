@@ -1,0 +1,2 @@
+// Shown at the foot of every page and, on TV, below the last row of the home screen
+export const DISCLAIMER = 'OtakuPlay is made for educational purposes only. All anime, videos, images and names belong to their original owners, and OtakuPlay claims no rights to any of them. Videos play from third-party services. You use OtakuPlay at your own risk: as far as the law allows, the developer is not responsible for how others use it, or for any loss or damage that comes from using it.';

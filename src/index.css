@@ -2157,6 +2157,16 @@ button {
   color: var(--accent-color);
 }
 
+.footer-disclaimer {
+  max-width: 1440px;
+  margin: 1.5rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
 .footer-apk-btn {
   font-size: 0.78rem;
   padding: 0.45rem 0.95rem;
